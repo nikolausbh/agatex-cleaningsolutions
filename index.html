@@ -1158,16 +1158,16 @@ function setLanguage(lang) {
   });
 
   const titles = {
-    de: 'AGATEX – Lohnproduktion & Co-Development von Spezialchemie | Seit 1921',
-    en: 'AGATEX – Contract Manufacturing & Co-Development of Specialty Chemicals | Since 1921',
-    zh: 'AGATEX – 特种化学品代加工与共同开发 | 自1921年'
+    de: 'AGATEX Cleaning Solutions – Professionelle Reinigungsmittel für Industrie & Gewerbe | Made in Austria',
+    en: 'AGATEX Cleaning Solutions – Professional Cleaning Products for Industry & Trade | Made in Austria',
+    zh: 'AGATEX Cleaning Solutions – 面向工业与商业的专业清洁产品 | 奥地利制造'
   };
   const descs = {
-    de: 'AGATEX Feinchemie: Lohnproduktion, Toll Manufacturing & Co-Development von Spezialchemie. Batch-Reaktoren 160–30.000 L, PFAS-frei, REACH-konform, ISO 9001/14001. Seit 1921.',
-    en: 'AGATEX Feinchemie: contract manufacturing, toll manufacturing & co-development of specialty chemicals. Batch reactors 160–30,000 L, PFAS-free, REACH compliant, ISO 9001/14001. Since 1921.',
-    zh: 'AGATEX Feinchemie：特种化学品代加工、委托加工与共同开发。间歇式反应釜160–30,000升，无PFAS，符合REACH，ISO 9001/14001。自1921年。'
+    de: 'AGATEX Cleaning Solutions: professionelle Reinigungslösungen für Automotive, Kälte & Klima, Wäschereien, Facility Management und Industrie. Nachhaltig zertifiziert, Private Label & OEM, made in Austria.',
+    en: 'AGATEX Cleaning Solutions: professional cleaning products for automotive, refrigeration & AC, laundries, facility management and industry. Sustainably certified, private label & OEM, made in Austria.',
+    zh: 'AGATEX Cleaning Solutions：为汽车、制冷与空调、洗涤、设施管理和工业提供专业清洁产品。可持续认证，自有品牌及OEM，奥地利制造。'
   };
-  const ogTitles = { de:'AGATEX – Lohnproduktion & Co-Development', en:'AGATEX – Contract Manufacturing & Co-Development', zh:'AGATEX – 特种化学品代加工与共同开发' };
+  const ogTitles = { de:'AGATEX Cleaning Solutions', en:'AGATEX Cleaning Solutions', zh:'AGATEX Cleaning Solutions' };
   const ogLocales = { de:'de_AT', en:'en_US', zh:'zh_CN' };
   const setMeta = (sel, attr, val) => { const el=document.querySelector(sel); if(el&&val) el.setAttribute(attr,val); };
   document.title = titles[lang] || titles.de;
