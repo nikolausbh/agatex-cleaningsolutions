@@ -1308,8 +1308,43 @@ function closeMob() { document.getElementById('mobMenu').classList.remove('open'
 // ── FORM ─────────────────────────────────────────────────────
 function submitForm(e) {
   e.preventDefault();
-  alert(currentLang === 'de' ? 'Vielen Dank! Wir melden uns bald.' : currentLang === 'en' ? 'Thank you! We will be in touch soon.' : '感谢！我们将尽快与您联系。');
-  e.target.reset();
+  var form = e.target;
+  var texts   = form.querySelectorAll('input[type="text"]');
+  var name    = texts[0] ? texts[0].value.trim() : '';
+  var company = texts[1] ? texts[1].value.trim() : '';
+  var emailEl = form.querySelector('input[type="email"]');
+  var email   = emailEl ? emailEl.value.trim() : '';
+  var selEl   = form.querySelector('select');
+  var subject = selEl && selEl.selectedIndex > 0 ? selEl.options[selEl.selectedIndex].text : '(nicht angegeben)';
+  var msgEl   = form.querySelector('textarea');
+  var message = msgEl ? msgEl.value.trim() : '';
+  var btn     = form.querySelector('.form-submit');
+  var orig    = btn ? btn.textContent : '';
+  var okMsg   = currentLang === 'de' ? 'Vielen Dank! Wir melden uns bald.' : currentLang === 'en' ? 'Thank you! We will be in touch soon.' : '感谢！我们将尽快与您联系。';
+  var sending = currentLang === 'de' ? 'Wird gesendet…' : currentLang === 'en' ? 'Sending…' : '发送中…';
+  var failMsg = currentLang === 'de' ? 'Fehler beim Senden. Bitte kontaktieren Sie uns direkt unter office@agatex.at'
+              : currentLang === 'en' ? 'Sending failed. Please contact us directly at office@agatex.at'
+              : '发送失败。请直接联系 office@agatex.at';
+  if (btn) { btn.disabled = true; btn.textContent = sending; }
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_KEY,
+      subject: 'Kontaktanfrage (AGATEX Cleaning Solutions) – ' + (company || name || 'Website'),
+      from_name: 'AGATEX Cleaning Solutions Website',
+      name: name,
+      email: email,
+      message: 'Neue Kontaktanfrage über die Website\n\nName: ' + name + '\nUnternehmen: ' + company + '\nE-Mail: ' + email + '\nAnliegen: ' + subject + '\nNachricht: ' + message
+    })
+  })
+  .then(function (r) { return r.json(); })
+  .then(function (data) {
+    if (data && data.success) { alert(okMsg); form.reset(); }
+    else { alert(failMsg); }
+  })
+  .catch(function () { alert(failMsg); })
+  .finally(function () { if (btn) { btn.disabled = false; btn.textContent = orig; } });
 }
 
 // ── BROCHURE MODAL (Web3Forms) ───────────────────────────────
